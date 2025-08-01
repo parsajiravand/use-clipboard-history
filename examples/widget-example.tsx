@@ -91,7 +91,7 @@ function WidgetExample() {
                 Copy Meeting Reminder
               </button>
               <button 
-                onClick={() => navigator.clipboard.writeText('https://github.com/yourusername/use-clipboard-history')}
+                onClick={() => navigator.clipboard.writeText('https://github.com/parsajiravand/use-clipboard-history')}
                 style={{ padding: '8px 12px', backgroundColor: '#28a745', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
               >
                 Copy GitHub URL

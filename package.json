@@ -1,6 +1,6 @@
 {
   "name": "use-clipboard-history",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A React hook for managing clipboard history with customizable UI components",
   "main": "dist/index.js",
   "module": "dist/index.esm.js",
@@ -61,10 +61,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/use-clipboard-history.git"
+    "url": "https://github.com/parsajiravand/use-clipboard-history.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/use-clipboard-history/issues"
+    "url": "https://github.com/parsajiravand/use-clipboard-history/issues"
   },
-  "homepage": "https://github.com/yourusername/use-clipboard-history#readme"
+  "homepage": "https://github.com/parsajiravand/use-clipboard-history#readme"
 } 

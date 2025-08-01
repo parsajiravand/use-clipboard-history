@@ -124,7 +124,7 @@ const {
 ### Setup
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/use-clipboard-history.git
+git clone https://github.com/parsajiravand/use-clipboard-history.git
 cd use-clipboard-history
 
 # Install dependencies
@@ -281,7 +281,7 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ## 🆘 Support
 
-- GitHub Issues: [Report bugs](https://github.com/yourusername/use-clipboard-history/issues)
+- GitHub Issues: [Report bugs](https://github.com/parsajiravand/use-clipboard-history/issues)
 - Documentation: [README.md](README.md)
 - Examples: [examples/](examples/) directory
 - Demo: [demo/index.html](demo/index.html)
