@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>use-clipboard-history Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .demo-section {
+            margin-bottom: 40px;
+        }
+        
+        .demo-section h2 {
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .test-content {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .test-content h3 {
+            margin-top: 0;
+            color: #495057;
+        }
+        
+        .copy-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .copy-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        
+        .copy-btn.primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .copy-btn.primary:hover {
+            background: #0056b3;
+        }
+        
+        .copy-btn.success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .copy-btn.success:hover {
+            background: #1e7e34;
+        }
+        
+        .copy-btn.warning {
+            background: #ffc107;
+            color: black;
+        }
+        
+        .copy-btn.warning:hover {
+            background: #e0a800;
+        }
+        
+        .copy-btn.danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .copy-btn.danger:hover {
+            background: #c82333;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .feature h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        
+        .feature p {
+            margin: 0;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .installation {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .installation pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        
+        .footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>use-clipboard-history</h1>
+            <p>A React hook for managing clipboard history with customizable UI components</p>
+        </div>
+        
+        <div class="content">
+            <div class="demo-section">
+                <h2>🚀 Quick Start</h2>
+                <div class="installation">
+                    <h3>Installation</h3>
+                    <pre><code>npm install use-clipboard-history</code></pre>
+                    
+                    <h3>Basic Usage</h3>
+                    <pre><code>import { useClipboardHistory } from 'use-clipboard-history';
+
+function MyComponent() {
+  const { history, copyToClipboard } = useClipboardHistory();
+  
+  return (
+    &lt;div&gt;
+      &lt;button onClick={() =&gt; copyToClipboard('Hello World!')}&gt;
+        Copy Text
+      &lt;/button&gt;
+      {history.map(item =&gt; (
+        &lt;div key={item.id}&gt;{item.content}&lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</code></pre>
+                </div>
+            </div>
+            
+            <div class="demo-section">
+                <h2>📋 Test the Clipboard History</h2>
+                <p>Try copying different types of content to see the clipboard history in action:</p>
+                
+                <div class="test-content">
+                    <h3>Text Content</h3>
+                    <div class="copy-buttons">
+                        <button class="copy-btn primary" onclick="copyText('Hello World! This is a simple text message.')">
+                            Copy Simple Text
+                        </button>
+                        <button class="copy-btn success" onclick="copyText('https://github.com/yourusername/use-clipboard-history')">
+                            Copy URL
+                        </button>
+                        <button class="copy-btn warning" onclick="copyText('const greeting = \"Hello, World!\";\nconsole.log(greeting);')">
+                            Copy Code Snippet
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="test-content">
+                    <h3>Long Content</h3>
+                    <div class="copy-buttons">
+                        <button class="copy-btn danger" onclick="copyText('This is a very long text that demonstrates how the clipboard history widget handles content that exceeds the maximum display length. It will be truncated with ellipsis to maintain a clean and organized user interface.')">
+                            Copy Long Text
+                        </button>
+                        <button class="copy-btn primary" onclick="copyText('Meeting Notes:\n\n1. Discuss project timeline\n2. Review budget allocation\n3. Assign team responsibilities\n4. Set up next meeting date\n5. Follow up on action items')">
+                            Copy Meeting Notes
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="test-content">
+                    <h3>Special Content</h3>
+                    <div class="copy-buttons">
+                        <button class="copy-btn success" onclick="copyText('📧 john.doe@example.com')">
+                            Copy Email
+                        </button>
+                        <button class="copy-btn warning" onclick="copyText('📞 +1 (555) 123-4567')">
+                            Copy Phone Number
+                        </button>
+                        <button class="copy-btn primary" onclick="copyText('🎉 Congratulations! You\'ve successfully copied this celebratory message! 🎊')">
+                            Copy Emoji Text
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo-section">
+                <h2>✨ Features</h2>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">📋</div>
+                        <h3>Clipboard History</h3>
+                        <p>Track and manage all your copied content with automatic deduplication and timestamp tracking.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">🎨</div>
+                        <h3>Customizable UI</h3>
+                        <p>Pre-built components with modern styling that you can customize to match your app's design.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">💾</div>
+                        <h3>Persistent Storage</h3>
+                        <p>Optional localStorage persistence to keep your clipboard history across browser sessions.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Search Functionality</h3>
+                        <p>Built-in search to quickly find specific content in your clipboard history.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">📱</div>
+                        <h3>Responsive Design</h3>
+                        <p>Works seamlessly on desktop and mobile devices with touch-friendly interactions.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">🔧</div>
+                        <h3>TypeScript Support</h3>
+                        <p>Full TypeScript definitions included for better development experience and type safety.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo-section">
+                <h2>🎯 Use Cases</h2>
+                <div class="features">
+                    <div class="feature">
+                        <h3>Note Taking Apps</h3>
+                        <p>Keep track of copied content while writing notes, making it easy to reference and reuse information.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <h3>Code Editors</h3>
+                        <p>Maintain a history of code snippets, making it simple to reuse common patterns and functions.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <h3>Admin Dashboards</h3>
+                        <p>Track copied data for reporting, making it easy to reference and analyze information.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <h3>Content Management</h3>
+                        <p>Manage copied content for articles, posts, and other content creation workflows.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Made with ❤️ for the React community</p>
+            <p><a href="https://github.com/yourusername/use-clipboard-history" target="_blank">View on GitHub</a> | <a href="https://npmjs.com/package/use-clipboard-history" target="_blank">View on npm</a></p>
+        </div>
+    </div>
+    
+    <script>
+        function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showNotification('Copied to clipboard!');
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                    fallbackCopyTextToClipboard(text);
+                });
+            } else {
+                fallbackCopyTextToClipboard(text);
+            }
+        }
+        
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showNotification('Copied to clipboard!');
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+                showNotification('Failed to copy to clipboard');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+        
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 12px 20px;
+                border-radius: 6px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+                font-size: 14px;
+                transition: all 0.3s ease;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+                notification.style.opacity = '1';
+            }, 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html> 

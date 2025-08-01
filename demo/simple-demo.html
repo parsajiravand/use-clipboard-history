@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>use-clipboard-history Simple Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .demo-section {
+            margin-bottom: 30px;
+        }
+        
+        .demo-section h2 {
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .test-content {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .test-content h3 {
+            margin-top: 0;
+            color: #495057;
+        }
+        
+        .copy-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .copy-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        
+        .copy-btn.primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .copy-btn.primary:hover {
+            background: #0056b3;
+        }
+        
+        .copy-btn.success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .copy-btn.success:hover {
+            background: #1e7e34;
+        }
+        
+        .copy-btn.warning {
+            background: #ffc107;
+            color: black;
+        }
+        
+        .copy-btn.warning:hover {
+            background: #e0a800;
+        }
+        
+        .copy-btn.danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .copy-btn.danger:hover {
+            background: #c82333;
+        }
+        
+        .clipboard-history {
+            background: white;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .clipboard-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .clipboard-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .clipboard-item:last-child {
+            border-bottom: none;
+        }
+        
+        .clipboard-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .clipboard-text {
+            font-size: 14px;
+            line-height: 1.4;
+            color: #333;
+            word-break: break-word;
+            margin-bottom: 4px;
+        }
+        
+        .clipboard-timestamp {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .clipboard-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            font-size: 12px;
+            transition: background-color 0.2s ease;
+        }
+        
+        .action-btn.copy {
+            color: #007bff;
+        }
+        
+        .action-btn.copy:hover {
+            background-color: #e3f2fd;
+        }
+        
+        .action-btn.remove {
+            color: #dc3545;
+        }
+        
+        .action-btn.remove:hover {
+            background-color: #f8d7da;
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 40px 20px;
+        }
+        
+        .stats {
+            background: #e9ecef;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #495057;
+            margin-bottom: 15px;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .control-btn {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+        
+        .control-btn:hover {
+            background: #f8f9fa;
+        }
+        
+        .control-btn.danger {
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+        
+        .control-btn.danger:hover {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        
+        .search-box:focus {
+            border-color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>use-clipboard-history Simple Demo</h1>
+            <p>Test the clipboard history functionality without React</p>
+        </div>
+        
+        <div class="content">
+            <div class="demo-section">
+                <h2>📋 Test Clipboard History</h2>
+                <p>Try copying different types of content to see the clipboard history in action:</p>
+                
+                <div class="test-content">
+                    <h3>Text Content</h3>
+                    <div class="copy-buttons">
+                        <button class="copy-btn primary" onclick="copyText('Hello World! This is a simple text message.')">
+                            Copy Simple Text
+                        </button>
+                        <button class="copy-btn success" onclick="copyText('https://github.com/yourusername/use-clipboard-history')">
+                            Copy URL
+                        </button>
+                        <button class="copy-btn warning" onclick="copyText('const greeting = \"Hello, World!\";\nconsole.log(greeting);')">
+                            Copy Code Snippet
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="test-content">
+                    <h3>Long Content</h3>
+                    <div class="copy-buttons">
+                        <button class="copy-btn danger" onclick="copyText('This is a very long text that demonstrates how the clipboard history widget handles content that exceeds the maximum display length. It will be truncated with ellipsis to maintain a clean and organized user interface.')">
+                            Copy Long Text
+                        </button>
+                        <button class="copy-btn primary" onclick="copyText('Meeting Notes:\n\n1. Discuss project timeline\n2. Review budget allocation\n3. Assign team responsibilities\n4. Set up next meeting date\n5. Follow up on action items')">
+                            Copy Meeting Notes
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="test-content">
+                    <h3>Special Content</h3>
+                    <div class="copy-buttons">
+                        <button class="copy-btn success" onclick="copyText('📧 john.doe@example.com')">
+                            Copy Email
+                        </button>
+                        <button class="copy-btn warning" onclick="copyText('📞 +1 (555) 123-4567')">
+                            Copy Phone Number
+                        </button>
+                        <button class="copy-btn primary" onclick="copyText('🎉 Congratulations! You\'ve successfully copied this celebratory message! 🎊')">
+                            Copy Emoji Text
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo-section">
+                <h2>📋 Clipboard History</h2>
+                
+                <div class="stats">
+                    <span id="history-count">0</span> items in clipboard history
+                </div>
+                
+                <div class="controls">
+                    <input type="text" class="search-box" id="search-input" placeholder="Search clipboard history..." onkeyup="filterHistory()">
+                    <button class="control-btn" onclick="clearHistory()">Clear All</button>
+                </div>
+                
+                <div class="clipboard-history" id="clipboard-history">
+                    <div class="empty-state">
+                        No clipboard history yet. Try copying some text!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Simple clipboard history implementation for local testing
+        let clipboardHistory = JSON.parse(localStorage.getItem('clipboard-history') || '[]');
+        let filteredHistory = [...clipboardHistory];
+        
+        // Initialize
+        updateHistoryDisplay();
+        
+        function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    addToHistory(text);
+                    showNotification('Copied to clipboard!');
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                    fallbackCopyTextToClipboard(text);
+                });
+            } else {
+                fallbackCopyTextToClipboard(text);
+            }
+        }
+        
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                addToHistory(text);
+                showNotification('Copied to clipboard!');
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+                showNotification('Failed to copy to clipboard');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+        
+        function addToHistory(content) {
+            // Remove duplicate content
+            clipboardHistory = clipboardHistory.filter(item => item.content !== content);
+            
+            // Add new item at the beginning
+            const newItem = {
+                id: generateId(),
+                content: content.trim(),
+                timestamp: Date.now(),
+                type: 'text'
+            };
+            
+            clipboardHistory.unshift(newItem);
+            
+            // Limit to 50 items
+            if (clipboardHistory.length > 50) {
+                clipboardHistory = clipboardHistory.slice(0, 50);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('clipboard-history', JSON.stringify(clipboardHistory));
+            
+            // Update display
+            filteredHistory = [...clipboardHistory];
+            updateHistoryDisplay();
+        }
+        
+        function removeFromHistory(id) {
+            clipboardHistory = clipboardHistory.filter(item => item.id !== id);
+            localStorage.setItem('clipboard-history', JSON.stringify(clipboardHistory));
+            filteredHistory = [...clipboardHistory];
+            updateHistoryDisplay();
+        }
+        
+        function clearHistory() {
+            if (confirm('Are you sure you want to clear all clipboard history?')) {
+                clipboardHistory = [];
+                localStorage.removeItem('clipboard-history');
+                filteredHistory = [];
+                updateHistoryDisplay();
+            }
+        }
+        
+        function copyFromHistory(content) {
+            copyText(content);
+        }
+        
+        function filterHistory() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            filteredHistory = clipboardHistory.filter(item =>
+                item.content.toLowerCase().includes(searchTerm)
+            );
+            updateHistoryDisplay();
+        }
+        
+        function updateHistoryDisplay() {
+            const container = document.getElementById('clipboard-history');
+            const countElement = document.getElementById('history-count');
+            
+            countElement.textContent = clipboardHistory.length;
+            
+            if (filteredHistory.length === 0) {
+                if (clipboardHistory.length === 0) {
+                    container.innerHTML = '<div class="empty-state">No clipboard history yet. Try copying some text!</div>';
+                } else {
+                    container.innerHTML = '<div class="empty-state">No items match your search.</div>';
+                }
+                return;
+            }
+            
+            container.innerHTML = filteredHistory.map(item => `
+                <div class="clipboard-item">
+                    <div class="clipboard-content">
+                        <div class="clipboard-text">${truncateContent(item.content, 100)}</div>
+                        <div class="clipboard-timestamp">${formatTimestamp(item.timestamp)}</div>
+                    </div>
+                    <div class="clipboard-actions">
+                        <button class="action-btn copy" onclick="copyFromHistory('${item.content.replace(/'/g, "\\'")}')" title="Copy">
+                            📋
+                        </button>
+                        <button class="action-btn remove" onclick="removeFromHistory('${item.id}')" title="Remove">
+                            ×
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function generateId() {
+            return Math.random().toString(36).substr(2, 9);
+        }
+        
+        function truncateContent(content, maxLength) {
+            if (content.length <= maxLength) return content;
+            return content.substring(0, maxLength) + '...';
+        }
+        
+        function formatTimestamp(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diffInMinutes = Math.floor((now.getTime() - timestamp) / (1000 * 60));
+            
+            if (diffInMinutes < 1) return 'Just now';
+            if (diffInMinutes < 60) return `${diffInMinutes}m ago`;
+            if (diffInMinutes < 1440) return `${Math.floor(diffInMinutes / 60)}h ago`;
+            return date.toLocaleDateString();
+        }
+        
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 12px 20px;
+                border-radius: 6px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+                font-size: 14px;
+                transition: all 0.3s ease;
+                transform: translateX(100%);
+                opacity: 0;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+                notification.style.opacity = '1';
+            }, 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html> 
